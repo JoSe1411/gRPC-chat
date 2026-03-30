@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package chat;
+
+option go_package = "github.com/JoSe1411/grpc-chat/generated;generated";
+
+message ChatMessage{
+    string user = 1;
+    string content = 2;
+    int64 timestamp = 3;
+}
+
+service ChatService {
+    rpc StreamChat(stream ChatMessage) returns (stream ChatMessage);
+}
